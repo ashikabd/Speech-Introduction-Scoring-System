@@ -1,0 +1,18 @@
+{
+  "final_score": 88.0,
+  "details": {
+    "salutation": 4,
+    "keyword_presence": 24,
+    "flow": 5,
+    "speech_rate": 10,
+    "grammar": 10,
+    "vocab_ttr": 6,
+    "filler": 15,
+    "sentiment": 3
+  },
+  "meta": {
+    "word_count": 134,
+    "sentence_count": 11,
+    "duration_sec": 60
+  }
+}

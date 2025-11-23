@@ -1,0 +1,140 @@
+{
+  "topic": "Self Introduction",
+
+  "criteria": [
+    {
+      "name": "Content & Structure",
+      "weight": 40,
+      "subcriteria": [
+        {
+          "name": "Salutation Level",
+          "type": "salutation",
+          "weight": 5,
+          "levels": [
+            { "label": "No Salutation", "keywords": [], "score": 0 },
+            { "label": "Normal", "keywords": ["hi", "hello"], "score": 2 },
+            { "label": "Good", "keywords": ["good morning", "good afternoon", "good evening", "good day", "hello everyone"], "score": 4 },
+            { "label": "Excellent", "keywords": ["i am excited", "feeling great"], "score": 5 }
+          ]
+        },
+        {
+          "name": "Keyword Presence",
+          "type": "keyword_presence",
+          "weight": 30,
+          "must_have": {
+            "keywords": ["name", "age", "class", "school", "family", "hobbies", "hobby", "interest", "interests"],
+            "score_each": 4,
+            "total_score": 20
+          },
+          "good_to_have": {
+            "keywords": ["origin", "location", "goal", "ambition", "dream", "fun fact", "unique", "strength", "achievement"],
+            "score_each": 2,
+            "total_score": 10
+          }
+        },
+        {
+          "name": "Flow",
+          "type": "flow",
+          "weight": 5,
+          "order": [
+            "salutation",
+            "basic_details",
+            "additional_details",
+            "closing"
+          ],
+          "score_if_followed": 5,
+          "score_if_not_followed": 0
+        }
+      ]
+    },
+
+    {
+      "name": "Speech Rate",
+      "weight": 10,
+      "subcriteria": [
+        {
+          "name": "WPM",
+          "type": "wpm",
+          "weight": 10,
+          "ranges": [
+            { "min": 161, "max": 10000, "score": 2 },
+            { "min": 141, "max": 160, "score": 6 },
+            { "min": 111, "max": 140, "score": 10 },
+            { "min": 81, "max": 110, "score": 6 },
+            { "min": 0, "max": 80, "score": 2 }
+          ]
+        }
+      ]
+    },
+
+    {
+      "name": "Language & Grammar",
+      "weight": 20,
+      "subcriteria": [
+        {
+          "name": "Grammar Score",
+          "type": "grammar",
+          "weight": 10,
+          "ranges": [
+            { "min": 0.9, "max": 1.0, "score": 10 },
+            { "min": 0.7, "max": 0.89, "score": 8 },
+            { "min": 0.5, "max": 0.69, "score": 6 },
+            { "min": 0.3, "max": 0.49, "score": 4 },
+            { "min": 0.0, "max": 0.29, "score": 2 }
+          ]
+        },
+        {
+          "name": "Vocabulary (TTR)",
+          "type": "ttr",
+          "weight": 10,
+          "ranges": [
+            { "min": 0.9, "max": 1.0, "score": 10 },
+            { "min": 0.7, "max": 0.89, "score": 8 },
+            { "min": 0.5, "max": 0.69, "score": 6 },
+            { "min": 0.3, "max": 0.49, "score": 4 },
+            { "min": 0.0, "max": 0.29, "score": 2 }
+          ]
+        }
+      ]
+    },
+
+    {
+      "name": "Clarity",
+      "weight": 15,
+      "subcriteria": [
+        {
+          "name": "Filler Word Rate",
+          "type": "filler_rate",
+          "weight": 15,
+          "filler_words": ["um", "uh", "like", "you know", "so", "actually", "basically", "right", "i mean", "well", "kinda", "sort of", "okay", "hmm", "ah"],
+          "ranges": [
+            { "min": 0, "max": 3, "score": 15 },
+            { "min": 4, "max": 6, "score": 12 },
+            { "min": 7, "max": 9, "score": 9 },
+            { "min": 10, "max": 12, "score": 6 },
+            { "min": 13, "max": 1000, "score": 3 }
+          ]
+        }
+      ]
+    },
+
+    {
+      "name": "Engagement",
+      "weight": 15,
+      "subcriteria": [
+        {
+          "name": "Sentiment",
+          "type": "sentiment",
+          "weight": 15,
+          "ranges": [
+            { "min": 0.9, "max": 1.0, "score": 15 },
+            { "min": 0.7, "max": 0.89, "score": 12 },
+            { "min": 0.5, "max": 0.69, "score": 9 },
+            { "min": 0.3, "max": 0.49, "score": 6 },
+            { "min": 0.0, "max": 0.29, "score": 3 }
+          ]
+        }
+      ]
+    }
+  ]
+}
